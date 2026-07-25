@@ -1,0 +1,26 @@
+# Build artifacts
+*.exe
+*.exe~
+mini-spanner
+tester
+tester.exe
+
+# Local data / logs
+*.db
+*.log
+*.err
+data/
+/data
+
+# Git
+.git
+.gitignore
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in image)
+*.md

@@ -1,0 +1,81 @@
+services:
+  node1:
+    build: .
+    image: mini-spanner:latest
+    container_name: mini-spanner-node1
+    environment:
+      - NODE_ID=node1
+      - RAFT_ADDR=node1:9020
+      - GRPC_ADDR=:9010
+      - PEERS=node1:9020,node2:9020,node3:9020
+      - BOOTSTRAP=1
+    ports:
+      - "9010:9010"
+    volumes:
+      - node1-data:/var/lib/mini-spanner
+    networks:
+      - spanner
+    restart: unless-stopped
+
+  node2:
+    build: .
+    image: mini-spanner:latest
+    container_name: mini-spanner-node2
+    environment:
+      - NODE_ID=node2
+      - RAFT_ADDR=node2:9020
+      - GRPC_ADDR=:9010
+      - PEERS=node1:9020,node2:9020,node3:9020
+      - BOOTSTRAP=1
+    ports:
+      - "9011:9010"
+    volumes:
+      - node2-data:/var/lib/mini-spanner
+    networks:
+      - spanner
+    depends_on:
+      - node1
+    restart: unless-stopped
+
+  node3:
+    build: .
+    image: mini-spanner:latest
+    container_name: mini-spanner-node3
+    environment:
+      - NODE_ID=node3
+      - RAFT_ADDR=node3:9020
+      - GRPC_ADDR=:9010
+      - PEERS=node1:9020,node2:9020,node3:9020
+      - BOOTSTRAP=1
+    ports:
+      - "9012:9010"
+    volumes:
+      - node3-data:/var/lib/mini-spanner
+    networks:
+      - spanner
+    depends_on:
+      - node1
+    restart: unless-stopped
+
+  java-verify:
+    build:
+      context: ./java-verify
+    profiles: ["verify"]
+    environment:
+      SPANNER_HOSTS: node1:9010,node2:9010,node3:9010
+    networks:
+      - spanner
+    depends_on:
+      - node1
+      - node2
+      - node3
+    restart: "no"
+
+networks:
+  spanner:
+    driver: bridge
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:

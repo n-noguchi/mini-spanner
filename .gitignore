@@ -1,0 +1,48 @@
+# Compiled binaries / executables
+*.exe
+*.exe~
+mini-spanner
+tester
+reader
+writer
+csreader
+
+# Test / coverage artifacts
+**/target/
+*.test
+*.out
+coverage.txt
+
+# Local data files (SQLite databases, WAL, Raft logs)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+data/
+/data
+spanner-data/
+_raft/
+snapshots/
+
+# Logs
+*.log
+*.err
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Go workspace
+go.work
+go.work.sum
+
+# Docker
+*.pid
